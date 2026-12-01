@@ -35,7 +35,7 @@ sequenceDiagram
 ### 请求 URL
 
 - `/oauth2/getDeviceList`
-- 调用上限：同一 `clientId` 下，每个终端用户每 60 秒 1 次（`CLIENT_AND_ENDUSER`）。
+- 调用上限：同一 `clientId` 下，每个终端用户每分钟最多调用 5 次（`CLIENT_AND_ENDUSER`）。
 
 ### 请求方式
 
@@ -231,7 +231,7 @@ sequenceDiagram
 ### 请求 URL
 
 - `/oauth2/getDeviceListAuthed`
-- 调用上限：60 秒 1 次。Authorization Code 模式按 `clientId` 和终端用户独立计数；Client Credentials 模式按 `clientId` 共享配额。
+- 调用上限：每分钟 5 次。Authorization Code 模式按 `clientId` 和终端用户独立计数；Client Credentials 模式按 `clientId` 共享配额。
 
 ### 请求方式
 

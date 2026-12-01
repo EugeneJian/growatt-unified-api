@@ -35,7 +35,7 @@ sequenceDiagram
 ### Request URL
 
 - `/oauth2/getDeviceList`
-- Rate limit: one request per end-user every 60 seconds under the same `clientId` (`CLIENT_AND_ENDUSER`).
+- Rate limit: 5 requests per minute per end-user under the same `clientId` (`CLIENT_AND_ENDUSER`).
 
 ### Request Method
 
@@ -230,7 +230,7 @@ sequenceDiagram
 ### Request URL
 
 - `/oauth2/getDeviceListAuthed`
-- Rate limit: one request per 60 seconds. With Authorization Code, each end-user has a separate quota under the same `clientId`. With Client Credentials, all calls under the same `clientId` share one quota.
+- Rate limit: 5 requests per minute. With Authorization Code, each end-user has a separate quota under the same `clientId`. With Client Credentials, all calls under the same `clientId` share one quota.
 
 ### Request Method
 
