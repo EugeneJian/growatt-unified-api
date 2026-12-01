@@ -4,6 +4,7 @@
 
 - 获取 Growatt 平台已授权设备的信息。
 - 接口仅返回当前 token 有权限访问的设备查询结果；无权限设备会返回 `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`。
+- 调用上限：同一 `clientId` 下，每台设备每 60 秒 1 次。
 
 ## 请求 URL
 

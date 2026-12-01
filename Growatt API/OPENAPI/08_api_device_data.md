@@ -4,8 +4,8 @@
 
 - Query high-frequency runtime data for a device by device serial number.
 - The API returns only device results that the current token is allowed to access; unauthorized devices return `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`.
-- Maximum telemetry request rate: `1 request / min / device`.
-- If this per-device limit is exceeded, the API may return `TOO_MANY_REQUEST`.
+- Maximum telemetry request rate: `1 request / 10 sec / device`. Each device has its own quota under the same `clientId`.
+- When rate limited, the response body returns `code` `105`. Wait the number of milliseconds specified by `retry after Xms` in `message` before retrying.
 
 ## Request URL
 

@@ -4,6 +4,7 @@
 
 - Get information for devices already authorized to the current token.
 - The API returns only device results that the current token is allowed to access; unauthorized devices return `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`.
+- Rate limit: one request per device every 60 seconds under the same `clientId`.
 
 ## Request URL
 

@@ -5,7 +5,7 @@
 - Query the current battery operation mode for a device by device serial number.
 - The API returns only device results that the current token is allowed to access; unauthorized devices return `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`.
 - This API is designed for VPP aggregators to monitor battery scheduling states for demand response and energy optimization scenarios.
-- Maximum request rate: `1 request / min / device`.
+- Maximum request rate: `1 request / min / device`. Each device has its own quota under the same `clientId`.
 
 ## Request URL
 
@@ -71,7 +71,7 @@
 
 ## Customer Implementation Guidance
 
-1. **Polling Frequency**: Respect the `1 request / min / device` rate limit to avoid `TOO_MANY_REQUEST` errors.
+1. **Polling Frequency**: Respect the `1 request / min / device` rate limit to avoid rate-limit responses (`code = 105`).
 2. **Authorization**: Ensure the device is authorized via the [Device Authorization API](./04_api_device_auth.md) before querying.
 3. **Mode Interpretation**: Use the `operationMode` value to understand the current battery scheduling state and adjust VPP scheduling logic accordingly.
 4. **Offline Handling**: If the device returns `DEVICE_OFFLINE`, implement exponential backoff retry logic.

@@ -26,10 +26,10 @@ Authorization: Bearer <access_token>
 
 ## 5. 按设备计算的请求频率限制是多少？
 
-- `getDeviceData`：`1 request / min / device`
+- `getDeviceData`：`1 request / 10 sec / device`
 - `deviceDispatch` 与 `readDeviceDispatch`：`1 request / 5 sec / device`（`12 RPM`）
 
-超过限制时，接口可能返回 `code` `105` 与 `TOO_MANY_REQUEST`。请按设备 SN 限流，并在重试前执行退避。
+同一 `clientId` 下，每台设备独立计数。 触发限流时，响应体返回 `code` `105`。等待 `message` 中 `retry after Xms` 指定的毫秒数后再重试。
 
 ## 6. 设备级 API 应使用 `deviceSn` 还是 `datalogSn`？
 

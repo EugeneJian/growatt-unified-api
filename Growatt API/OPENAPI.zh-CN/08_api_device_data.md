@@ -4,8 +4,8 @@
 
 - 根据设备序列号查询指定设备的高频数据。
 - 接口仅返回当前 token 有权限访问的设备查询结果；无权限设备会返回 `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`。
-- 遥测请求频率上限：`1 request / min / device`。
-- 超过该设备级频率限制时，接口可能返回 `TOO_MANY_REQUEST`。
+- 遥测请求频率上限：`1 request / 10 sec / device`。同一 `clientId` 下，每台设备独立计数。
+- 触发限流时，响应体返回 `code` `105`。等待 `message` 中 `retry after Xms` 指定的毫秒数后再重试。
 
 ## 请求 URL
 

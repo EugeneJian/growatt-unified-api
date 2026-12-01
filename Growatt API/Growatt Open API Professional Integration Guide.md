@@ -78,7 +78,7 @@ flowchart TD
 | `DEVICE_SN_DOES_NOT_HAVE_PERMISSION` | Confirm that the device is bound to the current authorization |
 | `WRONG_GRANT_TYPE` | Verify that the endpoint supports the selected OAuth grant type |
 | `DEVICE_OFFLINE` | Retry after the device reconnects; avoid immediate repeated dispatch attempts |
-| `TOO_MANY_REQUEST` | Apply per-device rate limiting and exponential backoff |
+| Rate limit (`code = 105`) | Apply the endpoint quota in [Appendix E](./OPENAPI/16_api_rate_limiting.md) and wait for the interval in `retry after Xms` before retrying |
 | Dispatch timeout or no response | Reconcile with `readDeviceDispatch` before deciding whether to retry |
 
 ## 6 Integration Checklist
@@ -92,7 +92,7 @@ flowchart TD
 - [ ] Included `pinCode` for client-credentials device binding
 - [ ] Generated a unique `requestId` for every dispatch and read-back call
 - [ ] Implemented the documented `setType` value shapes
-- [ ] Applied per-device rate limits and retry backoff
+- [ ] Applied each endpoint’s quota and retry delay
 - [ ] Treated additive response fields as backward-compatible and tolerated unknown fields
 - [ ] Validated webhook request handling and returned a timely success response
 

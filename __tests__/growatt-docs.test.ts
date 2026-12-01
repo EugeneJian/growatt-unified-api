@@ -724,7 +724,7 @@ describe("growatt docs source-of-truth loader", () => {
       expect(page?.markdown).toContain('| `18` | `null` | `"READ_DEVICE_PARAM_FAIL"` |');
       expect(page?.markdown).toContain('| `103` |');
       expect(page?.markdown).toContain("WRONG_GRANT_TYPE");
-      expect(page?.markdown).toContain('| `105` | `null` | `"TOO_MANY_REQUEST"` |');
+      expect(page?.markdown).toContain('| `105` | `null` | `"Endpoint rate limited for clientId=client***, retry after 43217ms"` |');
     }
   });
 
@@ -928,7 +928,7 @@ describe("growatt docs source-of-truth loader", () => {
     expect(dispatchDocEn?.markdown).toContain('"message": "RESPONSE_MESSAGE"');
     expect(dispatchDocEn?.markdown).toContain("| Scenario | `code` | `data` | `message` |");
     expect(dispatchDocEn?.markdown).toContain("| Response timeout | `16` | `null` | `PARAMETER_SETTING_RESPONSE_TIMEOUT` |");
-    expect(dispatchDocEn?.markdown).toContain("| Too many requests | `105` | `null` | `TOO_MANY_REQUEST` |");
+    expect(dispatchDocEn?.markdown).toContain("| Too many requests | `105` | `null` | `Endpoint rate limited for clientId=client***, retry after 43217ms` |");
     expect(dispatchDocEn?.markdown).toContain("## Supported `setType` Values");
     expect(dispatchDocEn?.markdown).toContain("`export_limit`");
     expect(dispatchDocEn?.markdown).toContain("`remote_charge_discharge_power`");
@@ -937,7 +937,7 @@ describe("growatt docs source-of-truth loader", () => {
     expect(dispatchDocZh?.markdown).toContain('"message": "RESPONSE_MESSAGE"');
     expect(dispatchDocZh?.markdown).toContain("| 场景 | `code` | `data` | `message` |");
     expect(dispatchDocZh?.markdown).toContain("| 参数设置响应超时 | `16` | `null` | `PARAMETER_SETTING_RESPONSE_TIMEOUT` |");
-    expect(dispatchDocZh?.markdown).toContain("| 请求次数限制 | `105` | `null` | `TOO_MANY_REQUEST` |");
+    expect(dispatchDocZh?.markdown).toContain("| 请求次数限制 | `105` | `null` | `Endpoint rate limited for clientId=client***, retry after 43217ms` |");
     expect(dispatchDocZh?.markdown).toContain("`export_limit`");
     expect(dispatchDocZh?.markdown).toContain("`remote_charge_discharge_power`");
   });
@@ -989,20 +989,20 @@ describe("growatt docs source-of-truth loader", () => {
       getGrowattDocBySlug("11_api_troubleshooting", "zh-CN"),
     ]);
 
-    expect(dataDocEn?.markdown).toContain("`1 request / min / device`");
-    expect(dataDocEn?.markdown).toContain("`TOO_MANY_REQUEST`");
-    expect(dataDocZh?.markdown).toContain("`1 request / min / device`");
-    expect(dataDocZh?.markdown).toContain("`TOO_MANY_REQUEST`");
+    expect(dataDocEn?.markdown).toContain("`1 request / 10 sec / device`");
+    expect(dataDocEn?.markdown).toContain("`retry after Xms`");
+    expect(dataDocZh?.markdown).toContain("`1 request / 10 sec / device`");
+    expect(dataDocZh?.markdown).toContain("`retry after Xms`");
 
     expect(dispatchDocEn?.markdown).toContain("`1 request / 5 sec / device` (`12 RPM`)");
     expect(dispatchDocZh?.markdown).toContain("`1 request / 5 sec / device`（`12 RPM`）");
     expect(readDispatchDocEn?.markdown).toContain("`1 request / 5 sec / device` (`12 RPM`)");
     expect(readDispatchDocZh?.markdown).toContain("`1 request / 5 sec / device`（`12 RPM`）");
 
-    expect(faqDocEn?.markdown).toContain("`1 request / min / device`");
+    expect(faqDocEn?.markdown).toContain("`1 request / 10 sec / device`");
     expect(faqDocEn?.markdown).toContain("`1 request / 5 sec / device` (`12 RPM`)");
     expect(faqDocEn?.markdown).toContain("`code` `105`");
-    expect(faqDocZh?.markdown).toContain("`1 request / min / device`");
+    expect(faqDocZh?.markdown).toContain("`1 request / 10 sec / device`");
     expect(faqDocZh?.markdown).toContain("`1 request / 5 sec / device`（`12 RPM`）");
     expect(faqDocZh?.markdown).toContain("`code` `105`");
   });

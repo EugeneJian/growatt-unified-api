@@ -26,10 +26,10 @@ Do not send the access token in a custom `token` header or URL query string.
 
 ## 5. What are the per-device request limits?
 
-- `getDeviceData`: `1 request / min / device`
+- `getDeviceData`: `1 request / 10 sec / device`
 - `deviceDispatch` and `readDeviceDispatch`: `1 request / 5 sec / device` (`12 RPM`)
 
-If the limit is exceeded, the API may return `code` `105` with `TOO_MANY_REQUEST`. Rate-limit by device SN and apply backoff before retrying.
+Each device has its own quota under the same `clientId`. When rate limited, the response body returns `code` `105`. Wait the number of milliseconds specified by `retry after Xms` in `message` before retrying.
 
 ## 6. Should device-level APIs use `deviceSn` or `datalogSn`?
 

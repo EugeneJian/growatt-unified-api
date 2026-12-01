@@ -6,7 +6,7 @@
 - The API returns only device results that the current token is allowed to access; unauthorized devices return `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`.
 - **getDeviceEnergyData** — Query daily or monthly aggregated energy statistics
 - **getDeviceDailyDetail** — Query intraday sampling sequence
-- Maximum historical data request rate: `1 request / min / device`.
+- Maximum historical data request rate: `1 request / min / device`. Each device has its own quota under the same `clientId`.
 
 ## Historical Data Consumption Flow
 
