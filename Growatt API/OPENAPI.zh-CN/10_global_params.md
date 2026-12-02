@@ -77,7 +77,7 @@ sequenceDiagram
 | 设置参数响应超时 | `16` | `null` | `"PARAMETER_SETTING_RESPONSE_TIMEOUT"` |
 | 设置参数时设备无响应 | `15` | `null` | `"PARAMETER_SETTING_DEVICE_NOT_RESPONDING"` |
 | 设置参数失败 | `6` | `null` | `"PARAMETER_SETTING_FAILED"` |
-| 请求过于频繁 | `105` | `null` | `"TOO_MANY_REQUEST"` |
+| 请求过于频繁 | `105` | `null` | `"Endpoint rate limited for clientId=client***, retry after 43217ms"` |
 
 ### 错误码
 
@@ -113,7 +113,7 @@ sequenceDiagram
 | `103` | `WRONG_GRANT_TYPE` | 授权类型错误 |
 | `103` | `ENCRYPTION_DATA_FAIL` | 加密数据失败 |
 | `104` | `WRONG_REQUEST_ID` | requestId 错误 |
-| `105` | `TOO_MANY_REQUEST` | 请求数量过多 |
+| `105` | `Endpoint rate limited for clientId=client***, retry after 43217ms` | 请求数量过多 |
 
 ## 设备调度参数
 

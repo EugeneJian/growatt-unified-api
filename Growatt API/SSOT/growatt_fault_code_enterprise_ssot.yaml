@@ -25,6 +25,7 @@ schema:
     lcd_display: Customer-visible LCD display text
     inverter_state: Original inverter state from source
     fault_description: External description
+    common_causes: Optional list of common causes from the source workbook
     troubleshooting_steps: Normalized list of external troubleshooting steps
     reserved: Whether record is a reserved code/range placeholder
     auto_recover_default: Default platform assumption
@@ -97,13 +98,16 @@ records:
   lcd_display: AFCI Fault
   inverter_state: Error/Off
   fault_description: DC arc fault has been detected
+  common_causes:
+  - "Aging cables, poor contact, or damaged insulation"
   troubleshooting_steps:
-  - After shutdown, check the connection of the PV string.
-  - Restart the inverter.
-  - If the error message persists, please contact Growatt support.
+  - "After powering off, inspect the panel terminal wiring for any abnormalities such as damaged cables or poor contact. If any such issues are found, rectify the faulty points"
+  - "Check the machine casing for any signs of sparking, and inspect the PV terminal for any abnormalities such as heating or deformation. If any such issues are found, please rectify the faulty area"
+  - "After identifying and rectifying the faulty points, restart the inverter"
+  - "If the fault message persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
     row: 2
   reserved: false
@@ -168,12 +172,16 @@ records:
   lcd_display: PV Voltage High
   inverter_state: Error/Off
   fault_description: PV input voltage exceeds the upper threshold
+  common_causes:
+  - "The photovoltaic array is configured incorrectly, and the open-circuit voltage exceeds the operating voltage range indicated on the nameplate"
+  - "Photovoltaic voltage detection circuit is damaged"
   troubleshooting_steps:
-  - Disconnect the DC switch immediately and check the voltage.
-  - If  the PV input voltage is within the permissible range and the error message persists, please contact Growatt support.
+  - "Immediately shut down and disconnect the DC switch, and measure whether the photovoltaic voltage falls within the operating voltage range indicated on the nameplate. If the photovoltaic voltage exceeds the operating range, please adjust it to fall within the operating range."
+  - "If the PV voltage is within the operating range, try to swap the photovoltaic module in question to another PV port for recheck, to further investigate whether the issue is caused by a damaged photovoltaic voltage detection circuit. If it is confirmed that the photovoltaic voltage detection circuit is damaged, contact the manufacturer"
+  - "After the photovoltaic voltage is adjusted to normal, if the fault information still persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
     row: 4
   reserved: false
@@ -192,18 +200,25 @@ records:
   code_text: Error 203
   category: PV side
   category_key: pv_side
-  sub_code: '0. PV Isolation low
-
-    200. Realtime PV Isolation low'
+  sub_code: |-
+    0. PV Isolation low
+    200. Realtime PV Isolation low
+    201.  Abnormal inverter current due to ISO fault
+    202. Abnormal leakage current due to ISO fault
   lcd_display: PV Isolation Low
   inverter_state: Error/Off
   fault_description: PV panels have low insulation resistance
+  common_causes:
+  - "The photovoltaic array is short-circuited to the ground, and the environment in which the photovoltaic array is located is humid, with poor insulation of the lines to the ground"
+  - "The battery cluster is short-circuited to the ground, and the environment in which the battery cluster is located is humid, coupled with poor insulation of the lines to the ground"
   troubleshooting_steps:
-  - Check if the PV strings are properly grounded.
-  - If the error message persists, please contact Growatt support.
+  - "After shutdown, power off and confirm that the grounding wire of the panel casing is properly connected"
+  - "Troubleshooting of photovoltaic insulation anomalies: When the system is powered off or in the absence of light, inspect each individual circuit in turn to identify which circuit exhibits photovoltaic insulation anomalies. Once confirmed, investigate whether there is any damage to the photovoltaic cables, whether the environment is humid, and whether there is any leakage to ground from the modules. If anomalies are present, please rectify the faulty points."
+  - "Troubleshooting of battery insulation abnormalities: If there are no abnormalities in the photovoltaic insulation inspection, disconnect the photovoltaic input to inspect the battery insulation. Check whether the battery is short-circuited to ground or has insulation abnormalities, and whether the environment is humid. If there are abnormalities, please rectify the faulty points."
+  - "If insulation abnormalities are detected in both PV+AC and BAT+AC startup, and no abnormalities are found in PV and BAT insulation during troubleshooting, please contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
     row: 5
   reserved: false
@@ -226,13 +241,15 @@ records:
   lcd_display: PV Reversed
   inverter_state: Error/Off
   fault_description: PV Reversed
+  common_causes:
+  - "The positive and negative terminals of the PV string input are connected reversely"
   troubleshooting_steps:
-  - After shutdown,Check the inverter terminal.
-  - Restart inverter.
-  - If error message still exists,contact manufacturer.
+  - "Check whether the photovoltaic input wiring is reversed when the system is powered off or in the absence of light. If there are any abnormalities, please rectify the faulty point."
+  - "If the photovoltaic wiring is normal, measure whether the PV positive and negative polarities are normal. If there are abnormalities, please rectify the faulty points."
+  - "If the photovoltaic input wiring is connected and the voltage is normal, but the fault message still persists after restarting the inverter, please contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
     row: 6
   reserved: false
@@ -331,12 +348,16 @@ records:
   lcd_display: AC V Outrange
   inverter_state: Error/Off
   fault_description: Grid voltage is beyond the permissible range
+  common_causes:
+  - "The grid voltage is higher than the allowable range"
   troubleshooting_steps:
-  - Check the grid voltage.
-  - If  the grid voltage is within the permissible range and the error message persists, please contact Growatt support.
+  - "If it occurs accidentally, it may be due to a short-term abnormality in the power grid. The machine will resume normal operation after detecting that the power grid is normal, without requiring manual intervention"
+  - "If it occurs frequently, check whether the on-site N line is reliably connected"
+  - "Check whether the on-site grid voltage fluctuates significantly beyond the allowable range. If the on-site grid is unstable, the corresponding first, second, and third-order over-voltage and under-voltage protection points can be adjusted with the consent of the local power operator, within the range of (-20% * rated voltage) to (15% * rated voltage)"
+  - "If the grid voltage has been restored to the allowable range but the fault information still persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
     row: 7
   reserved: false
@@ -389,12 +410,16 @@ records:
   lcd_display: No AC Connection
   inverter_state: Error/Off
   fault_description: No utility grid connected or utility grid power failure
+  common_causes:
+  - "Power grid outage"
+  - "The AC line or AC circuit breaker is disconnected"
   troubleshooting_steps:
-  - After shutdown, check the AC wiring.
-  - If the error message persists, please contact Growatt support.
+  - "Shut down the device and confirm whether the AC voltage is normal"
+  - "Check whether the AC line connection or the AC switch is disconnected. If the AC switch is disconnected, do not directly close the AC switch. First, check whether there is an impedance abnormality in the equipment or external lines. If there is no abnormality, you can reclose the AC circuit breaker"
+  - "If the fault message persists despite the mains voltage being normal, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
     row: 9
   reserved: false
@@ -983,21 +1008,30 @@ records:
   code_text: Error 408
   category: Inside the system
   category_key: inside_the_system
-  sub_code: '0. PCS Over Temprature
-
-    20. ATS Over Temprature'
+  sub_code: |-
+    0. PCS Over Temprature
+    1. Over-temperature caused by fan stall
+    2. AC output copper busbar overheating
+    20. ATS Over Temprature
   lcd_display: Error 408
   inverter_state: Error/Off
   fault_description: Over-temperature
+  common_causes:
+  - "The equipment installation location is not ventilated"
+  - "Excessively high ambient temperature"
+  - "The fan duct is blocked or the radiator is clogged."
   troubleshooting_steps:
-  - After shutdown, check the temperature of the inverter and restart the inverter after the temperature is within the acceptable
-    range.
-  - If the error message persists, please contact Growatt support.
+  - "Check if the fan is blocked by dirt. If so, please clean the fan"
+  - "Check whether the installation distance between multiple machines meets the requirements specified in the instruction manual, and whether there is any obstruction at the air outlet and inlet of the machines. If there are any issues, please adjust the distance between the machines and remove any debris from the air outlet."
+  - "Check whether there is a heat source in the machine installation environment. If there is, please rectify the faulty point."
+  - "Check whether the machine's wiring terminals are in poor contact. Based on the subcode, focus on investigating whether the wiring of the corresponding module of the machine is reliable"
+  - "After shutting down and powering off, check the temperature of the machine. If everything is normal, restart the inverter"
+  - "If the fault message persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
-    row: 29
+    row: 30
   reserved: false
   auto_recover_default: false
   affects_dispatch_default: true
@@ -1700,14 +1734,19 @@ records:
   lcd_display: Error 430
   inverter_state: Error/Off
   fault_description: EPO fault
+  common_causes:
+  - "The system emergency stop button is pressed or the system dry contact is closed"
+  - "Battery emergency stop"
   troubleshooting_steps:
-  - Restart the inverter.
-  - If the error message persists, please contact Growatt support.
+  - "PCS system emergency stop: (1) Check whether the machine has an emergency stop switch. If there is an emergency stop switch, please check whether it is closed; if there is no emergency stop switch, please check whether the system dry contact is closed; (2) Check whether the emergency stop switch type register setting is correct"
+  - "Battery emergency stop: (1) Check if the battery emergency stop switch is connected; (2) If the battery emergency stop switch is connected, please check if the battery is abnormal; (3) If the emergency stop switch is not connected, check if the dry contact enable register is set to 0"
+  - "Restart the machine after the emergency stop fault is resolved"
+  - "If the fault message persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
-    row: 51
+    row: 52
   reserved: false
   auto_recover_default: false
   affects_dispatch_default: true
@@ -1946,19 +1985,29 @@ records:
   code_text: Error 500
   category: Battery side
   category_key: battery_side
-  sub_code: null
+  sub_code: |-
+    0. communication failure between PCS and BAT
+    BIT0: Communication failure between PCS and BAT1
+    BIT1: Communication failure between PCS and BAT2
+    BIT2: Communication failure between PCS and BAT3
   lcd_display: BMS COM Fault
   inverter_state: Error/Off
   fault_description: BMS failed to communicate with the inverter
+  common_causes:
+  - "Poor contact of the battery communication cable, and the length exceeds the recommended range"
+  - "Battery protocol mismatch"
   troubleshooting_steps:
-  - Check the connection of the RS485 cable between the inverter and the battery.
-  - Check if the battery is in the sleep mode.
-  - If the error message persists, please contact Growatt support.
+  - "Please ensure that the battery is in the awake state"
+  - "Check the battery manual to confirm whether the battery has a BMS. If there is no BMS, please disable the BMS"
+  - "Check whether the battery communication wiring is normal. If there is a problem, please rectify the issue"
+  - "Check whether the length of the battery communication cable exceeds the recommended cable length specified in the specification. If the length of the communication cable exceeds the recommended cable length specified in the specification, please make rectifications"
+  - "Check whether the battery protocol matches and the battery protocol settings are correct. If not, please rectify the issue"
+  - "If the fault message persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
-    row: 59
+    row: 60
   reserved: false
   auto_recover_default: false
   affects_dispatch_default: true
@@ -2011,14 +2060,19 @@ records:
   lcd_display: Bat voltage Low
   inverter_state: Error/Off
   fault_description: Battery voltage is below the lower threshold
+  common_causes:
+  - "Battery voltage is lower than the battery discharge cut-off voltage"
+  - "The battery voltage detection circuit is damaged"
   troubleshooting_steps:
-  - Check the battery voltage.
-  - If the error message persists, please contact Growatt support.
+  - "Occasional occurrence in off-grid state may be due to a sudden increase in load. The machine will resume normal operation after detecting that the battery voltage is normal, without requiring manual intervention"
+  - "If the fault persists for a long time and cannot be restored, please check whether the battery voltage is less than the BMS battery discharge cut-off voltage or the set value, and confirm whether the discharge cut-off voltage is correct. If it is incorrect, please make the necessary changes"
+  - "If it is confirmed that the battery is in a state of depletion, please recharge the battery until its voltage exceeds the discharge cut-off voltage by a certain margin"
+  - "If the fault message persists, contact the manufacturer"
   external_visibility: public_external
   source:
-    workbook: Growatt Error&Protect&Warning Code V000.029_External_English.xlsx
+    workbook: Growatt Error&Protect&Warning Code V000.031 (2026-11-02)
     sheet: Error Code
-    row: 61
+    row: 62
   reserved: false
   auto_recover_default: false
   affects_dispatch_default: true

@@ -37,6 +37,7 @@ interface GrowattFaultCodeRecord {
   lcd_display: string | null;
   inverter_state: string | null;
   fault_description: string;
+  common_causes?: string[];
   troubleshooting_steps: string[];
   external_visibility: string;
   source: GrowattFaultCodeSource;
@@ -257,6 +258,15 @@ function renderDetailsHtml(record: GrowattFaultCodeRecord): string {
     `);
   }
 
+  if (record.common_causes?.length) {
+    detailItems.push(`
+      <div class="growatt-codes-detail-block">
+        <h5>Common causes</h5>
+        <ul>${record.common_causes.map((cause) => `<li>${escapeHtml(cause)}</li>`).join("")}</ul>
+      </div>
+    `);
+  }
+
   if (record.troubleshooting_steps.length > 0) {
     detailItems.push(`
       <div class="growatt-codes-detail-block">
@@ -332,6 +342,8 @@ function renderTableHtml(records: GrowattFaultCodeRecord[]): string {
   `;
 }
 
+const TROUBLESHOOTING_UPDATE = "Troubleshooting guidance for Errors 200, 202, 203, 204, 300, 302, 408, 430, 500 and 502 was updated from workbook V000.031 (2026-11-02).";
+
 function renderGrowattCodesHtml(document: GrowattFaultCodeDocument): {
   html: string;
   severityGroups: GrowattFaultCodeSeverityGroup[];
@@ -344,6 +356,7 @@ function renderGrowattCodesHtml(document: GrowattFaultCodeDocument): {
         Customer reference for Growatt fault, protection, and warning codes.
         Use the troubleshooting guidance for initial diagnosis and contact Growatt support when an issue persists.
       </p>
+      <p>${escapeHtml(TROUBLESHOOTING_UPDATE)}</p>
       ${renderSummaryCards(document.summary)}
     </section>
   `;
@@ -422,6 +435,10 @@ function buildMarkdownTable(records: GrowattFaultCodeRecord[]): string {
       detailLines.push(`Sub-code: ${subCode.replaceAll("\n", " / ")}`);
     }
 
+    if (record.common_causes?.length) {
+      detailLines.push(`Common causes: ${record.common_causes.join(" ")}`);
+    }
+
     if (record.troubleshooting_steps.length > 0) {
       detailLines.push(`Troubleshooting: ${record.troubleshooting_steps.join(" ")}`);
     }
@@ -463,6 +480,8 @@ function renderGrowattCodesMarkdown(document: GrowattFaultCodeDocument, severity
     "# Growatt Codes",
     "",
     "Customer reference for Growatt fault, protection, and warning codes. Use the troubleshooting guidance for initial diagnosis and contact Growatt support when an issue persists.",
+    "",
+    TROUBLESHOOTING_UPDATE,
     "",
     `- Total records: ${document.summary.total_records}`,
     `- Errors: ${document.summary.by_severity.error ?? 0}`,

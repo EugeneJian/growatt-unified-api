@@ -4,7 +4,7 @@
 
 - Set device parameters by device SN.
 - The API returns results only for devices that the current token is allowed to access; unauthorized devices return `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`.
-- Maximum dispatch request rate: `1 request / 5 sec / device` (`12 RPM`).
+- Maximum dispatch request rate: `1 request / 5 sec / device` (`12 RPM`). Each device has its own quota under the same `clientId`.
 
 ## Request URL
 
@@ -122,7 +122,7 @@ stateDiagram-v2
 | Response timeout | `16` | `null` | `PARAMETER_SETTING_RESPONSE_TIMEOUT` |
 | Device not responding | `15` | `null` | `PARAMETER_SETTING_DEVICE_NOT_RESPONDING` |
 | Parameter-setting failed | `6` | `null` | `PARAMETER_SETTING_FAILED` |
-| Too many requests | `105` | `null` | `TOO_MANY_REQUEST` |
+| Too many requests | `105` | `null` | `Endpoint rate limited for clientId=client***, retry after 43217ms` |
 
 ## Customer Implementation Guidance
 

@@ -4,7 +4,7 @@
 
 - Read device parameters by device SN.
 - The API returns results only for devices that the current token is allowed to access; unauthorized devices return `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`.
-- Maximum dispatch read-back request rate: `1 request / 5 sec / device` (`12 RPM`).
+- Maximum dispatch read-back request rate: `1 request / 5 sec / device` (`12 RPM`). Each device has its own quota under the same `clientId`.
 
 ## Request URL
 
@@ -150,7 +150,7 @@ sequenceDiagram
 {
     "code": 105,
     "data": null,
-    "message": "TOO_MANY_REQUEST"
+    "message": "Endpoint rate limited for clientId=client***, retry after 43217ms"
 }
 ```
 

@@ -6,7 +6,7 @@
 - 接口仅返回当前 token 有权访问的设备结果；未授权设备返回 `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`
 - **getDeviceEnergyData** — 按日/月查询发电量统计
 - **getDeviceDailyDetail** — 按日查询明细采样序列
-- 历史数据查询频率限制：`1 次/分钟/设备`
+- 历史数据查询频率限制：`1 次/分钟/设备` 同一 `clientId` 下，每台设备独立计数。
 
 ## 历史数据查询流程
 

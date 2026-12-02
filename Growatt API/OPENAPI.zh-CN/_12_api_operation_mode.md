@@ -5,7 +5,7 @@
 - 根据设备序列号查询设备当前的电池运行模式。
 - 接口仅返回当前 token 有权限访问的设备查询结果；无权限设备会返回 `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`。
 - 该接口专为 VPP 聚合商设计，用于监控电池调度状态，以支持需求响应和能源优化场景。
-- 请求频率上限：`1 request / min / device`。
+- 请求频率上限：`1 request / min / device`。同一 `clientId` 下，每台设备独立计数。
 
 ## 请求 URL
 
@@ -71,7 +71,7 @@
 
 ## 客户端实现指南
 
-1. **轮询频率**：遵守 `1 request / min / device` 频率限制，避免触发 `TOO_MANY_REQUEST` 错误。
+1. **轮询频率**：遵守 `1 request / min / device` 频率限制，避免触发限流错误（`code = 105`）。
 2. **设备授权**：查询前需通过[设备授权 API](./04_api_device_auth.md) 完成设备授权。
 3. **模式解读**：根据 `operationMode` 取值理解当前电池调度状态，调整 VPP 调度逻辑。
 4. **离线处理**：若设备返回 `DEVICE_OFFLINE`，建议实现指数退避重试策略。

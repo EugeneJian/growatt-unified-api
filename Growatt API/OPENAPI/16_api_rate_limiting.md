@@ -4,8 +4,9 @@
 
 | Mode | Description |
 |---|---|
-| `CLIENT_ONLY` | Rate limit by clientId; all calls from the same client share the quota for this endpoint |
-| `CLIENT_AND_DEVICE` | Rate limit by clientId + deviceSn; each device has an independent quota per client for this endpoint |
+| `CLIENT_ONLY` | When using the Client Credentials grant, list endpoints count requests by `clientId`. All requests from the same VPP aggregator share one quota for that endpoint. |
+| `CLIENT_AND_DEVICE` | Requests are counted by `clientId` and `deviceSn`. Each device has a separate quota for this endpoint under the same `clientId`. |
+| `CLIENT_AND_ENDUSER` | When using the Authorization Code grant, list endpoints count requests by `clientId` and end-user. Each end-user has a separate quota for that endpoint within the same VPP aggregator. |
 
 ---
 
@@ -15,11 +16,13 @@
 |---|---|---|---|
 | `POST /oauth2/getDeviceInfo` | `getDeviceInfo` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceData` | `getDeviceData` | 10s | `CLIENT_AND_DEVICE` |
+| `POST /oauth2/getDeviceEnergyData` | `getDeviceEnergyData` | 60s | `CLIENT_AND_DEVICE` |
+| `POST /oauth2/getDeviceDailyDetail` | `getDeviceDailyDetail` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceOperationMode` | `getDeviceOperationMode` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/deviceDispatch` | `deviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/readDeviceDispatch` | `readDeviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
-| `POST /oauth2/getDeviceList` | `getApiDeviceList` | 60s | `CLIENT_ONLY` |
-| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 60s | `CLIENT_ONLY` |
+| `POST /oauth2/getDeviceList` | `getApiDeviceList` | 5 requests/min | `CLIENT_AND_ENDUSER` |
+| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 5 requests/min | `CLIENT_AND_ENDUSER`；`CLIENT_ONLY` |
 
 ---
 

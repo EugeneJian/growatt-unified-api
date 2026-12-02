@@ -78,7 +78,7 @@ flowchart TD
 | `DEVICE_SN_DOES_NOT_HAVE_PERMISSION` | 确认设备已绑定至当前授权 |
 | `WRONG_GRANT_TYPE` | 确认当前接口支持所选 OAuth 模式 |
 | `DEVICE_OFFLINE` | 等待设备恢复在线，避免立即连续重试调度 |
-| `TOO_MANY_REQUEST` | 按设备限流，并使用指数退避 |
+| 限流（`code = 105`） | 按[附录 E](./OPENAPI.zh-CN/16_api_rate_limiting.md)中对应接口的范围计数，等待 `retry after Xms` 指定的时长后重试 |
 | 调度超时或设备未响应 | 重试前先通过 `readDeviceDispatch` 核对设备当前设置 |
 
 ## 6 集成检查清单
@@ -92,7 +92,7 @@ flowchart TD
 - [ ] 客户端凭证模式绑定设备时已提供 `pinCode`
 - [ ] 每次调度和回读均生成唯一 `requestId`
 - [ ] 已按文档实现各 `setType` 的值结构
-- [ ] 已实现按设备限流与重试退避
+- [ ] 已按各接口的计数范围实现限流和重试等待
 - [ ] 响应解析允许新增字段，保证向后兼容
 - [ ] 已验证 Webhook 请求处理并及时返回成功响应
 

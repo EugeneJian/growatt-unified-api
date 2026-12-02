@@ -4,8 +4,9 @@
 
 | 模式 | 含义 |
 |---|---|
-| `CLIENT_ONLY` | 按 clientId 限制，同一 client 对该接口的调用频率共享配额 |
-| `CLIENT_AND_DEVICE` | 按 clientId + deviceSn 限制，同一 client 对同一设备独立计算频率 |
+| `CLIENT_ONLY` | 使用 Client Credentials 模式进行身份认证时，列表接口按 `clientId` 计数。同一 VPP 聚合商对该接口的所有请求共享一份配额。 |
+| `CLIENT_AND_DEVICE` | 按 `clientId` 和 `deviceSn` 计数。同一 `clientId` 下，每台设备对该接口有独立配额。 |
+| `CLIENT_AND_ENDUSER` | 使用 Authorization Code 模式进行身份认证时，列表接口按 `clientId` 和终端用户计数。同一 VPP 聚合商下，每个终端用户对该接口有独立配额。 |
 
 ---
 
@@ -15,11 +16,13 @@
 |---|---|---|---|
 | `POST /oauth2/getDeviceInfo` | `getDeviceInfo` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceData` | `getDeviceData` | 10s | `CLIENT_AND_DEVICE` |
+| `POST /oauth2/getDeviceEnergyData` | `getDeviceEnergyData` | 60s | `CLIENT_AND_DEVICE` |
+| `POST /oauth2/getDeviceDailyDetail` | `getDeviceDailyDetail` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceOperationMode` | `getDeviceOperationMode` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/deviceDispatch` | `deviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/readDeviceDispatch` | `readDeviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
-| `POST /oauth2/getDeviceList` | `getApiDeviceList` | 60s | `CLIENT_ONLY` |
-| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 60s | `CLIENT_ONLY` |
+| `POST /oauth2/getDeviceList` | `getApiDeviceList` | 5 次/分钟 | `CLIENT_AND_ENDUSER` |
+| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 5 次/分钟 | `CLIENT_AND_ENDUSER`；`CLIENT_ONLY` |
 
 ---
 

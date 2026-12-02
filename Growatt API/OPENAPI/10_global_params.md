@@ -77,7 +77,7 @@ Protected endpoints require an access token.
 | Parameter-setting response timeout | `16` | `null` | `"PARAMETER_SETTING_RESPONSE_TIMEOUT"` |
 | Parameter-setting device not responding | `15` | `null` | `"PARAMETER_SETTING_DEVICE_NOT_RESPONDING"` |
 | Parameter-setting failed | `6` | `null` | `"PARAMETER_SETTING_FAILED"` |
-| Too many requests | `105` | `null` | `"TOO_MANY_REQUEST"` |
+| Too many requests | `105` | `null` | `"Endpoint rate limited for clientId=client***, retry after 43217ms"` |
 
 ### Error Codes
 
@@ -113,7 +113,7 @@ The following response codes and messages are currently used by Growatt. A respo
 | `103` | `WRONG_GRANT_TYPE` | Wrong grant type |
 | `103` | `ENCRYPTION_DATA_FAIL` | Encryption data failed |
 | `104` | `WRONG_REQUEST_ID` | Wrong request ID |
-| `105` | `TOO_MANY_REQUEST` | Too many requests |
+| `105` | `Endpoint rate limited for clientId=client***, retry after 43217ms` | Too many requests |
 
 ## Device Dispatch Parameters
 

@@ -4,7 +4,7 @@
 
 - 根据设备 SN 设置设备相关参数。
 - 接口仅返回当前 token 有权限访问的设备设置结果；无权限设备会返回 `DEVICE_SN_DOES_NOT_HAVE_PERMISSION`。
-- 下发请求频率上限：`1 request / 5 sec / device`（`12 RPM`）。
+- 下发请求频率上限：`1 request / 5 sec / device`（`12 RPM`）。同一 `clientId` 下，每台设备独立计数。
 
 ## 请求 URL
 
@@ -122,7 +122,7 @@ stateDiagram-v2
 | 参数设置响应超时 | `16` | `null` | `PARAMETER_SETTING_RESPONSE_TIMEOUT` |
 | 设备未回应 | `15` | `null` | `PARAMETER_SETTING_DEVICE_NOT_RESPONDING` |
 | 参数设置失败 | `6` | `null` | `PARAMETER_SETTING_FAILED` |
-| 请求次数限制 | `105` | `null` | `TOO_MANY_REQUEST` |
+| 请求次数限制 | `105` | `null` | `Endpoint rate limited for clientId=client***, retry after 43217ms` |
 
 ## 客户端实现建议
 
