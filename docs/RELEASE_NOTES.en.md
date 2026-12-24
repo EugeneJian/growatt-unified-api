@@ -1,5 +1,25 @@
 # Growatt Open API Release Notes
 
+## 2026-12-24
+
+| Update | Affected APIs | Type |
+|---|---|---|
+| Updated each limit to 10 requests per 60 seconds. | `getDeviceInfo`, `getDeviceList`, `getDeviceListAuthed` | Rate limits |
+| Added five residential PV-only groups and documented dispatch support for commercial and industrial storage inverters. | `deviceDispatch` | Inverters |
+| Listed four dataloggers. GroHomeManager requires firmware 8.0.9.5 or later. | `deviceDispatch` | Dataloggers |
+
+---
+
+## 2026-12-02
+
+| Update | Affected APIs | Type |
+|---|---|---|
+| Added WIT, WIS and MAX commercial and industrial storage inverter groups. | / | New models |
+| Updated troubleshooting for 10 device fault codes. | / | Troubleshooting |
+| Clarified rate limits and retry guidance for code `105`. | / | Rate limits |
+
+---
+
 ## 2026-10-26
 
 ### Device Dispatch

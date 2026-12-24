@@ -14,15 +14,15 @@
 
 | 接口路径 | 方法名 | 限流窗口 | 限流模式 |
 |---|---|---|---|
-| `POST /oauth2/getDeviceInfo` | `getDeviceInfo` | 60s | `CLIENT_AND_DEVICE` |
+| `POST /oauth2/getDeviceInfo` | `getDeviceInfo` | 10 次/60 秒 | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceData` | `getDeviceData` | 10s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceEnergyData` | `getDeviceEnergyData` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceDailyDetail` | `getDeviceDailyDetail` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/getDeviceOperationMode` | `getDeviceOperationMode` | 60s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/deviceDispatch` | `deviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
 | `POST /oauth2/readDeviceDispatch` | `readDeviceDispatch` | 5s | `CLIENT_AND_DEVICE` |
-| `POST /oauth2/getDeviceList` | `getApiDeviceList` | 5 次/分钟 | `CLIENT_AND_ENDUSER` |
-| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 5 次/分钟 | `CLIENT_AND_ENDUSER`；`CLIENT_ONLY` |
+| `POST /oauth2/getDeviceList` | `getApiDeviceList` | 10 次/60 秒 | `CLIENT_AND_ENDUSER` |
+| `POST /oauth2/getDeviceListAuthed` | `getApiDeviceListAuth` | 10 次/60 秒 | `CLIENT_AND_ENDUSER`；`CLIENT_ONLY` |
 
 ---
 

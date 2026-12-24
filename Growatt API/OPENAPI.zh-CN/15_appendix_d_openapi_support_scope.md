@@ -1,6 +1,6 @@
 # 附录 D OpenAPI 支持的逆变器型号
 
-**版本**: v1.2
+**版本**: v1.3
 
 **状态**: 客户集成参考
 
@@ -31,9 +31,9 @@
 
 ---
 
-## 3. 支持的逆变器 / PCE 型号
+## 3. 支持的逆变器、储能一体机及采集器
 
-本清单包含 15 个已确认的逆变器 / 储能一体机 型号分组。判断具体部署兼容性时，应同时查看每行的限制条件和备注。
+本清单包含 20 个已确认的逆变器及储能一体机型号分组。判断具体部署兼容性时，请同时查看各组的限制条件和备注。
 
 ### 3.1 逆变器 / PCE
 
@@ -59,13 +59,23 @@
 
 #### 3.1.3 工商业储能逆变器
 
-下表列出已适配 OpenAPI 的机型。具体调度指令和遥测字段请按第 5 节在目标设备上验证。
+| 清单编号 | 系列 | 型号 | OpenAPI 支持状态 | OAuth2 接入 | 设备信息 / 数据 | 下发调度 | 回读校验 | 数据推送 | 限制条件 / 备注 |
+| :---: | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| INV-011 | WIT | `WIT 4-15K-HU` `WIT 17-25K-HU` `WIT 4-25K-XHU` `WIT 29.9-50K-XHU` `WIT 50-100K-H/HE/HU/A/AE/AU` `WIT 125K-XHU` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 无 |
+| INV-012 | WIS | `WIS 100K-AM` `WIS 125K-AM` `WIS 200-215K-AM-M` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 无 |
+| INV-013 | MAX | `MAX 125K-XH` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 无 |
 
-| 清单编号 | 系列 | 型号 |
-| :---: | :--- | :--- |
-| INV-011 | WIT | `WIT 4-15K-HU` `WIT 17-25K-HU` `WIT 4-25K-XHU` `WIT 29.9-50K-XHU` `WIT 50-100K-H/HE/HU/A/AE/AU` `WIT 125K-XHU` |
-| INV-012 | WIS | `WIS 100K-AM` `WIS 125K-AM` `WIS 200-215K-AM-M` |
-| INV-013 | MAX | `MAX 125K-XH` |
+#### 3.1.4 户用纯光伏逆变器
+
+| 清单编号 | 系列 | 型号 | OpenAPI 支持状态 | OAuth2 接入 | 设备信息 / 数据 | 下发调度 | 回读校验 | 数据推送 | 限制条件 / 备注 |
+| :---: | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| INV-014 | MID-X | `MID 17-25KTL3-X` `MID 20-30KTL3-X2` `MID 25-30KTL3-X2 Pro/X2 Pro.E` `MID 33-50KTL3-X2/X2 Pro/X2 Pro.E` `MID 30-40KTL3-X` `MID 33-36KTL3-X(Pro.E)` `MID 36-60KTL3-X3` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | 仅限光伏功率控制 |
+| INV-015 | MOD-X | `MOD 3-15KTL3-X` `MOD 3-15KTL3-X2(Pro)` `MOD 12-20KTL3-X2` `MOD 12-20KTL3-X2(E)` `MOD 3-33KTL3-X3` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | 仅限光伏功率控制 |
+| INV-016 | MIC-X / MIN-X | `MIC 600-3300TL-X/X2/X2 Pro` `MIN 2500-6000TL-X/X2/X2 Pro/X2 Pro.E` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | 仅限光伏功率控制 |
+| INV-017 | MIN-X | `MIN 7-10KTL-X/X2/X2(E)` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | 仅限光伏功率控制 |
+| INV-018 | NEO | `NEO 2000M-X` `NEO 1600-2500M-X2` `NEO 600-1000M-X` `NEO 450-1000M-X US` `NEO 1200-1400M-X2-L` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | 仅限光伏功率控制 |
+
+**不支持的设置项**：`time_slot_charge_discharge`、`duration_and_power_charge_discharge`、`remote_charge_discharge_power`。
 
 ### 3.2 储能一体机
 
@@ -74,35 +84,36 @@
 | AIO-001 | MINA | `MINA 3-10KTL-HU` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 无 |
 | AIO-002 | MODA | `MODA 4-15KTL3 HU` `MODA 10-15KTL3 H` `MODA 10-15KTL3 HU` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 无 |
 
+### 3.3 支持 VPP 调度的采集器
+
+| 采集器型号 | VPP 调度 | 备注 |
+| :--- | :---: | :--- |
+| `ShineWiLan-X2` | 支持 | 无 |
+| `ShineWiLan-X2 Pro` | 支持 | 无 |
+| `ShineWiLanLTE` | 支持 | 无 |
+| `GroHomeManager` | 支持 | 固件版本须为 `8.0.9.5` 及以上 |
+
 ---
 
-## 4. VPP 集成排除范围
-
-以下产品类别不在 VPP 集成支持范围内：
-
-- **SPA 系列及阳台储能产品**：不支持 VPP 调度。
-- **其他 WIT/WIS 机型**：仅第 3.1.3 节所列机型纳入本次适配范围。
-- **纯光伏逆变器**：不建议接入 VPP，因其缺少电池接口，无法提供可调度的储能服务。
-
----
-
-## 5. 客户兼容性检查
+## 4. 客户兼容性检查
 
 针对具体部署范围：
 
 1. 确认分配的正式服务区域与 OAuth 客户端。
 2. 确认设备出现在已授权设备列表中。
-3. 从 `getDeviceInfo` 记录 `model`、`communicationVersion`、`unifiedAPIver`、`deviceVersion` 与 `datalogVersion`。
+3. 从 `getDeviceInfo` 记录 `model`、`communicationVersion`、`unifiedAPIver`、`deviceVersion` 与 `datalogVersion`。按第 3.3 节核对采集器型号和固件版本。
 4. 将机型相关遥测字段按可选字段处理。
 5. 正式调度前，在目标型号验证每个所需 `setType` 并回读设置值。
 6. 遵守文档规定的按设备频率限制。
 
-已发布的机型差异：无。
+户用纯光伏逆变器的设置项支持范围见第 3.1.4 节。
 
-## 6. 变更记录
+## 5. 变更记录
 
 | 日期 | 变更说明 |
 | :--- | :--- |
+| `2026-12-24` | 新增支持 VPP 调度的采集器清单及固件版本要求。 |
+| `2026-12-24` | 新增 5 组户用纯光伏逆变器（INV-014 至 INV-018），列明支持和不支持的调度设置项。 |
 | `2026-11-30` | 新增 WIT、WIS 和 MAX 三组工商业储能逆变器，并更新 WIT/WIS 排除范围。 |
 | `2026-07-27` | 1) 扩充 MODA 系列机型；2) 补充 VPP 集成排除范围 |
 | `2026-07-23` | 添加 VPP 集成排除范围说明：明确 SPA/WIT/WIS 系列及纯光伏逆变器不支持 VPP 调度 |
