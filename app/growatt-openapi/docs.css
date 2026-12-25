@@ -393,6 +393,17 @@
   white-space: nowrap;
 }
 
+.growatt-docs-content table.growatt-product-review-table td.growatt-product-capability-cell code {
+  display: block;
+  width: fit-content;
+  margin: 4px 0;
+  white-space: nowrap;
+}
+
+.growatt-docs-content table.growatt-product-review-table:has(td.growatt-product-capability-cell code) th:last-child {
+  min-width: 128px;
+}
+
 .growatt-docs-content table.growatt-product-review-table .growatt-product-status-cell {
   min-width: 112px;
   text-align: center;

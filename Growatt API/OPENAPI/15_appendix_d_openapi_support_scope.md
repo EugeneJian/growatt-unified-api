@@ -1,6 +1,6 @@
 # Appendix D OpenAPI Supported Inverter Models
 
-**Version**: v1.2
+**Version**: v1.3
 
 **Status**: Customer Integration Reference
 
@@ -31,9 +31,9 @@ Model names are shown as code labels, one model per line.
 
 ---
 
-## 3. Supported Inverter / PCE Models
+## 3. Supported Inverters, All-in-One Storage Systems and Dataloggers
 
-This matrix contains 15 confirmed inverter / all-in-one ESS model groups. Use the constraints and notes in each row when determining deployment compatibility.
+This matrix contains 20 confirmed inverter / all-in-one ESS model groups. Check the constraints and notes for each group when determining deployment compatibility.
 
 ### 3.1 Inverters / PCE
 
@@ -59,13 +59,23 @@ This matrix contains 15 confirmed inverter / all-in-one ESS model groups. Use th
 
 #### 3.1.3 Commercial and Industrial Storage Inverters
 
-The models below support OpenAPI integration. Follow section 5 to verify the required dispatch commands and telemetry fields on the target device.
+| Reference ID | Series | Models | OpenAPI Support Status | OAuth2 Access | Device Info / Data | Dispatch | Readback Verification | Data Push | Constraints / Notes |
+| :---: | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| INV-011 | WIT | `WIT 4-15K-HU` `WIT 17-25K-HU` `WIT 4-25K-XHU` `WIT 29.9-50K-XHU` `WIT 50-100K-H/HE/HU/A/AE/AU` `WIT 125K-XHU` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | None |
+| INV-012 | WIS | `WIS 100K-AM` `WIS 125K-AM` `WIS 200-215K-AM-M` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | None |
+| INV-013 | MAX | `MAX 125K-XH` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | None |
 
-| Reference ID | Series | Models |
-| :---: | :--- | :--- |
-| INV-011 | WIT | `WIT 4-15K-HU` `WIT 17-25K-HU` `WIT 4-25K-XHU` `WIT 29.9-50K-XHU` `WIT 50-100K-H/HE/HU/A/AE/AU` `WIT 125K-XHU` |
-| INV-012 | WIS | `WIS 100K-AM` `WIS 125K-AM` `WIS 200-215K-AM-M` |
-| INV-013 | MAX | `MAX 125K-XH` |
+#### 3.1.4 Residential PV-only Inverters
+
+| Reference ID | Series | Models | OpenAPI Support Status | OAuth2 Access | Device Info / Data | Dispatch | Readback Verification | Data Push | Constraints / Notes |
+| :---: | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| INV-014 | MID-X | `MID 17-25KTL3-X` `MID 20-30KTL3-X2` `MID 25-30KTL3-X2 Pro/X2 Pro.E` `MID 33-50KTL3-X2/X2 Pro/X2 Pro.E` `MID 30-40KTL3-X` `MID 33-36KTL3-X(Pro.E)` `MID 36-60KTL3-X3` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | PV power control only |
+| INV-015 | MOD-X | `MOD 3-15KTL3-X` `MOD 3-15KTL3-X2(Pro)` `MOD 12-20KTL3-X2` `MOD 12-20KTL3-X2(E)` `MOD 3-33KTL3-X3` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | PV power control only |
+| INV-016 | MIC-X / MIN-X | `MIC 600-3300TL-X/X2/X2 Pro` `MIN 2500-6000TL-X/X2/X2 Pro/X2 Pro.E` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | PV power control only |
+| INV-017 | MIN-X | `MIN 7-10KTL-X/X2/X2(E)` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | PV power control only |
+| INV-018 | NEO | `NEO 2000M-X` `NEO 1600-2500M-X2` `NEO 600-1000M-X` `NEO 450-1000M-X US` `NEO 1200-1400M-X2-L` | ✓ | ✓ | ✓ | `enable_control` `export_limit` `active_power_derating_percentage` `active_power_percentage` | ✓ | ✓ | PV power control only |
+
+**Unsupported settings**: `time_slot_charge_discharge`, `duration_and_power_charge_discharge`, `remote_charge_discharge_power`.
 
 ### 3.2 All-in-one Energy Storage
 
@@ -74,35 +84,36 @@ The models below support OpenAPI integration. Follow section 5 to verify the req
 | AIO-001 | MINA | `MINA 3-10KTL-HU` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | None |
 | AIO-002 | MODA | `MODA 4-15KTL3 HU` `MODA 10-15KTL3 H` `MODA 10-15KTL3 HU` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | None |
 
+### 3.3 Dataloggers Supported for VPP Dispatch
+
+| Datalogger model | VPP dispatch | Notes |
+| :--- | :---: | :--- |
+| `ShineWiLan-X2` | Supported | None |
+| `ShineWiLan-X2 Pro` | Supported | None |
+| `ShineWiLanLTE` | Supported | None |
+| `GroHomeManager` | Supported | Requires firmware `8.0.9.5` or later |
+
 ---
 
-## 4. VPP Integration Exclusions
-
-The following product categories are excluded from VPP integration scope:
-
-- **SPA series and balcony storage products** do not support VPP dispatch.
-- **Other WIT/WIS models** remain outside the scope of this update. See section 3.1.3 for the supported models.
-- **PV-only inverters**: Not recommended for VPP integration as they lack battery interface and cannot provide dispatchable storage services.
-
----
-
-## 5. Customer Compatibility Check
+## 4. Customer Compatibility Check
 
 For a deployment-specific decision:
 
 1. Confirm the assigned production service region and OAuth client.
 2. Confirm the device appears in the authorized device list.
-3. Record `model`, `communicationVersion`, `unifiedAPIver`, `deviceVersion`, and `datalogVersion` from `getDeviceInfo`.
+3. Record `model`, `communicationVersion`, `unifiedAPIver`, `deviceVersion`, and `datalogVersion` from `getDeviceInfo`. Check the datalogger model and firmware against section 3.3.
 4. Treat model-dependent telemetry fields as optional.
 5. Validate every required `setType` on the target model and read the value back before production dispatch.
 6. Apply documented per-device rate limits.
 
-Published model difference: None.
+See section 3.1.4 for the dispatch settings available on residential PV-only inverters.
 
-## 6. Change Record
+## 5. Change Record
 
 | Date | Change |
 | :--- | :--- |
+| `2026-12-24` | Added datalogger models and firmware requirements for VPP dispatch. |
+| `2026-12-24` | Added five residential PV-only inverter groups (INV-014 through INV-018) and listed supported and unsupported dispatch settings. |
 | `2026-11-30` | Added WIT, WIS and MAX commercial storage inverter groups and revised the WIT/WIS exclusions. |
 | `2026-07-27` | 1) Expanded MODA series models; 2) Added VPP integration exclusions guidance |
 | `2026-07-23` | Added VPP integration exclusion guidance: clarified SPA/WIT/WIS series and PV-only inverters do not support VPP dispatch |
